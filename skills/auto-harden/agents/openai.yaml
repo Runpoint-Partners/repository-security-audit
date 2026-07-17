@@ -1,4 +1,0 @@
-interface:
-  display_name: "Auto Harden"
-  short_description: "Review, fix, validate, and repeat until clean"
-  default_prompt: "Use $auto-harden to harden the current branch autonomously without pushing."

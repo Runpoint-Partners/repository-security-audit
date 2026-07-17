@@ -1,4 +1,0 @@
-interface:
-  display_name: "Harden Diffs"
-  short_description: "Produce a verified multi-lens hardening plan"
-  default_prompt: "Use $harden-diffs to inspect the current branch diff and produce a source-verified hardening plan."
