@@ -46,7 +46,7 @@ For each item retain a detailed record:
 
 ## User-only actions
 
-Keep password changes, vault unlocks, MFA/passkey enrollment, recovery-code handling, financial accounts, and identity-provider recovery as guided user actions. An agent may navigate or explain only with explicit permission and must never see or store secret values.
+Keep password changes, vault unlocks, MFA/passkey enrollment, recovery-code handling, financial accounts, and identity-provider recovery as guided user actions. The agent may explain where the user should go, but must not navigate account settings, view the user's screen, or see or store secret values.
 
 ## Unknowns
 

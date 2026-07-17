@@ -40,10 +40,19 @@ class BundleValidationTests(unittest.TestCase):
 
     def test_rejects_content_free_platform_procedure(self) -> None:
         guide = ROOT / "skills" / "audit-computer-security" / "references" / "macos.md"
-        old = "| DEVICE-02 | baseline | `softwareupdate --schedule`; inspect System Settings > General > Software Update > Automatic Updates for checking, downloading, installing macOS updates, and installing Security Responses/system files; with network approval, `softwareupdate --list` | Pass only when every applicable automatic-update switch is on and no security update is pending; fail when a required switch is off or an applicable security update is pending | Managed policy, network lookup declined, settings unavailable, or ambiguous output |"
+        old = "| DEVICE-02 | baseline plus user confirmation | `softwareupdate --schedule`; ask whether every switch under System Settings > General > Software Update > Automatic Updates is on; with network approval, `softwareupdate --list` | Pass only when the user confirms every applicable automatic-update switch is on and no security update is pending; fail when a required switch is confirmed off or an applicable security update is pending | User is unsure, managed policy applies, network lookup is declined, or command output is ambiguous |"
         new = "| DEVICE-02 | baseline | Review the applicable security settings and status | Pass when acceptable; fail when unacceptable | Record unknown when evidence is uncertain |"
         errors = self.validate_with_rewrite(guide, old, new)
         self.assertTrue(any("invalid procedure semantics for DEVICE-02" in error for error in errors))
+
+    def test_rejects_removed_no_visual_access_boundary(self) -> None:
+        skill = ROOT / "skills" / "audit-computer-security" / "SKILL.md"
+        errors = self.validate_with_rewrite(
+            skill,
+            "Do not invoke Computer Use",
+            "Computer Use may be invoked",
+        )
+        self.assertTrue(any("do not invoke computer use" in error for error in errors))
 
     def test_rejects_status_contract_drift(self) -> None:
         report = ROOT / "skills" / "audit-computer-security" / "references" / "reporting.md"

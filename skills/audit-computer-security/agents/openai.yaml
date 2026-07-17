@@ -1,4 +1,4 @@
 interface:
   display_name: "Audit Computer Security"
-  short_description: "Check a computer and personal security setup safely"
-  default_prompt: "Use $audit-computer-security to run a read-only security audit of this computer and explain what should be corrected."
+  short_description: "Run a terminal-only computer security audit"
+  default_prompt: "Use $audit-computer-security to run a terminal-only, read-only security audit of this computer without screen or audio access, and explain what should be corrected."
