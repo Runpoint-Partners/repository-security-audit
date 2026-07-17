@@ -21,7 +21,6 @@ Use current platform documentation when interpreting live state; controls can ch
 - [Microsoft Secure Boot and Trusted Boot](https://learn.microsoft.com/windows/security/operating-system-security/system-security/trusted-boot)
 - [Microsoft BitLocker overview](https://learn.microsoft.com/windows/security/operating-system-security/data-protection/bitlocker/)
 - [Microsoft Windows Security](https://support.microsoft.com/en-us/security/what-s-new-in-windows-security)
-- [Microsoft PackageManagement inventory limits](https://learn.microsoft.com/powershell/module/packagemanagement/get-package)
 
 ## Linux and Ubuntu
 

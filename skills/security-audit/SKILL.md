@@ -11,7 +11,7 @@ If the user already chose a target, do not ask them to choose again. Otherwise a
 What would you like to audit?
 
 1. A repository or local directory — I’ll ask for its path or Git URL and run a read-only code security audit.
-2. This computer and your personal security setup — I’ll use terminal-only, read-only checks plus simple questions. I will not request screen or audio access or open private content.
+2. This computer and your personal security setup — I’ll offer a private terminal-only audit or a more complete guided audit with temporary screen access and strict privacy boundaries.
 
 Reply 1 or 2.
 ```
@@ -27,9 +27,8 @@ Do not inspect either target until the user chooses.
 
 ## Choice 2: computer and personal security
 
-1. Tell the user the audit is read-only and terminal-only, will not request screen or audio access or open passwords or personal files, and will ask before network lookups or deeper local inventory.
-2. Do not invoke Computer Use, screen or audio capture, Accessibility or native-app automation, screenshots, or browser automation. If a setting is not safely available from the terminal, ask a concise yes/no/unsure question instead.
-3. Read [audit-computer-security](../audit-computer-security/SKILL.md) completely and follow it.
+1. Read [audit-computer-security](../audit-computer-security/SKILL.md) completely and follow it.
+2. Let that skill ask the user to choose Private or Comprehensive mode before inspecting the computer. Do not silently choose the broader mode.
 
 ## Handoff
 
