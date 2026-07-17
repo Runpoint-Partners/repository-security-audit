@@ -1,4 +1,0 @@
-interface:
-  display_name: "Start a Security Audit"
-  short_description: "Choose a repository or personal computer security audit"
-  default_prompt: "Use $security-audit to ask what I want to audit. For a computer, offer the Private and Comprehensive read-only modes and explain the access tradeoff before inspecting anything."

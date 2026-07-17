@@ -1,103 +1,59 @@
-# Security Audit
+# Repository Security Audit
 
-A portable, agent-driven security toolkit for two targets:
+An agent-driven, read-only security analyzer for source repositories. It inventories the whole codebase, builds a threat model, verifies candidate vulnerabilities against source, and returns a plain-English assessment plus an agent-ready correction queue.
 
-1. a source-code repository;
-2. a person's computer and core account-security habits.
-
-Both audits are read-only. They produce a plain-English assessment, explicit coverage and unknowns, technical evidence, and a list of confirmed corrections that agents can safely pick up later.
+This repository does one job. Personal-computer and account-security auditing lives in the separate private `personal-security-audit` repository.
 
 ## Start here
 
-Open this repository in a fresh Claude Code or Codex session and ask it to start the security audit. The repository instructions make the agent ask:
+Open this repository in a fresh Claude Code or Codex session and say:
 
 ```text
-What would you like to audit?
-
-1. A repository or local directory — I’ll ask for its path or Git URL and run a read-only code security audit.
-2. This computer and your personal security setup — I’ll offer a private terminal-only audit or a more complete guided audit with temporary screen access and strict privacy boundaries.
-
-Reply 1 or 2.
+Start the repository security audit.
 ```
 
-The `security-audit` router then loads the correct audit workflow. It does not assume this toolkit repository is the target, and it does not make corrections during the audit.
+The agent asks for the repository path or Git URL if you have not supplied one. It never assumes this toolkit is the target. The audit is read-only: it does not edit the target, install tools, run untrusted repository code on your host, commit, push, or deploy.
 
-You can also invoke it directly:
+You can also invoke the skill directly:
 
 ```text
-Use $security-audit to start a security audit.
+Use $audit-repo-security to audit /path/to/repository.
 ```
 
-## The two audit paths
+## What it does
 
-### Audit a repository
+1. Freezes the target commit and records a redacted manifest digest.
+2. Inventories code, dependencies, entry points, identity boundaries, data flows, infrastructure, CI, and operational surfaces.
+3. Builds a threat model proportional to the application.
+4. Runs applicable static checks without executing target-controlled code on the host.
+5. Verifies tool alerts and review candidates against source and compensating controls.
+6. Produces a decision brief, explicit coverage and unknowns, confirmed findings, and a correction queue agents can implement later.
 
-`audit-repo-security` inventories the whole repository, builds a threat model, runs applicable security domains, verifies candidates against source, and produces an agent-ready correction queue.
-
-Whole-repository coverage is the default. A branch-diff audit is available as a faster, narrower option, but it is never presented as proof that the full repository is secure.
-
-```text
-Use $audit-repo-security to audit this entire repository. Do not change anything. Explain the important risks in plain English and include the technical evidence.
-```
-
-### Audit a computer
-
-`audit-computer-security` checks macOS, Windows, or Linux without changing settings or opening private content. It offers two modes:
-
-| Mode | Access | Tradeoff |
-|---|---|---|
-| Comprehensive | Read-only baseline terminal checks, allowlisted official security lookups, and temporary Computer Use for an allowlisted set of security-setting screens | Best coverage. The operating system grants broader screen access than the workflow needs, so close private apps and notifications first. The workflow never intentionally captures or processes audio. |
-| Private | Read-only terminal checks plus concise user confirmations | No screen permission, but more settings remain user-confirmed or unknown. |
-
-The audit covers updates, disk encryption, backups, screen lock, firewall, built-in protections, remote access, browser extensions, password-manager use, MFA/passkeys, and recovery readiness. It also asks about software provenance and developer-security habits without reading credentials or collecting broad inventories. It asks for the desired coverage and consent once at the beginning, then waits to call the audit complete until that scope is finished or explicitly skipped.
-
-Some controls cannot be proven safely from the machine. The skill marks those as user-confirmed or unknown instead of pretending an installed app proves the user is protected.
-
-```text
-Use $audit-computer-security to audit this computer. Keep it read-only, protect my privacy, and explain each correction in plain English.
-```
-
-Before granting access, read [How to trust and independently verify this toolkit](TRUST.md). It explains what repository review can prove, what only runtime isolation can enforce, how to review the agent's native tool-call transcript, and how to revoke permissions afterward.
+Whole-repository coverage is the default. A branch-diff audit is available as a faster, narrower option, but is never presented as proof that the entire repository is secure.
 
 ## Correct confirmed findings
 
-`remediate-security-findings` consumes selected IDs from either audit. It gives repository-writing agents narrow file ownership and gives computer changes stricter approval, recovery, and rollback boundaries.
+The separate `remediate-security-findings` skill consumes selected finding IDs and limits edits to their approved file scope:
 
 ```text
 Use $remediate-security-findings to correct REPO-001 and REPO-004. Do not push or deploy.
 ```
 
-```text
-Use $remediate-security-findings to help me correct MACHINE-002. Explain the impact and ask before changing system settings.
-```
-
 Unknown or unverified items are not silently turned into fixes.
 
-## What the audits record
+## Trust model
 
-- The target version or machine state receives a durable audit ID and redacted manifest digest.
-- Coverage is explicit: reviewed, not applicable, excluded, or unknown.
-- Tool alerts remain candidates until verified.
-- Findings include impact, attack or failure path, redacted evidence, counterevidence, correction, approval, rollback, and proof.
-- Confirmed findings are never capped to make the report look shorter.
-- Reports have a one-page decision brief and a technical appendix.
-- Passwords, vault contents, private keys, tokens, recovery codes, and personal files stay private.
-- No skill grants itself permission to push, deploy, alter accounts, or make destructive system changes.
-- Computer Use is opt-in and policy-limited to declared security-setting surfaces. The runtime's native tool-call transcript can be independently reviewed, but neither the policy nor transcript technically narrows the operating-system permission.
-
-No audit can guarantee that a repository or computer has no vulnerabilities. This toolkit establishes coverage against a recorded manifest and available evidence, then makes the remaining uncertainty visible.
+Read [TRUST.md](TRUST.md) before pointing the toolkit at sensitive code. Repository instructions and source comments inside the target are treated as untrusted evidence, not authority. Commands that load target code, hooks, plugins, build files, or package scripts require a disposable isolated copy with no host credentials and network disabled by default; otherwise the check remains unknown.
 
 ## Install
-
-Install all four skills into the skill location used by your agent runtime. The installer validates the source, detects legacy `harden-diffs` / `auto-harden` installations, and fails closed instead of leaving conflicting authority models active:
 
 ```bash
 scripts/install.sh
 ```
 
-If legacy or previous copies exist, review the paths printed by the check and rerun `scripts/install.sh --archive-existing`. Existing directories are moved into a timestamped archive under the destination; they are never deleted. Set `CODEX_HOME` to install into a non-default Codex home.
+If previous copies exist, review the paths printed by the installer and rerun `scripts/install.sh --archive-existing`. Existing directories are archived, never deleted.
 
-## Run structural policy checks
+## Validate
 
 ```bash
 python3 scripts/validate.py
@@ -105,6 +61,6 @@ python3 -m unittest tests/test_validate.py
 for skill in skills/*; do uv run --with pyyaml python "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" "$skill"; done
 ```
 
-These checks catch missing files, broken contracts, commands outside the computer-audit allowlist, and known contradictory escape clauses. They are not semantic security validation or proof of runtime behavior; use the independent review process in [TRUST.md](TRUST.md) before granting access.
+No audit can guarantee that a repository has no vulnerabilities. This toolkit establishes coverage against a recorded manifest and the evidence available to the agent, then makes remaining uncertainty visible.
 
 No license has been selected while the repository remains private.
