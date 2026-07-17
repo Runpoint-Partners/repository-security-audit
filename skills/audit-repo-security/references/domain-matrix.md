@@ -62,5 +62,5 @@ This matrix draws on the [NIST Secure Software Development Framework](https://cs
 
 - Security requirements, ownership, code review, protected workflows, and separation of duties.
 - Unit, integration, end-to-end, abuse-case, fuzz, property, migration, and release tests.
-- Static analysis, dependency review, secret scanning, dynamic testing, and regression coverage.
+- Static analysis, dependency review, secret-exposure review under the tooling safety boundary, dynamic testing, and regression coverage.
 - Root-cause prevention: shared fixes, guardrails, tests, linters, and documentation that prevent recurrence.
