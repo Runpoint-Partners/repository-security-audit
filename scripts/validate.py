@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_SKILLS = {
+    "security-audit",
     "audit-repo-security",
     "audit-computer-security",
     "remediate-security-findings",
@@ -114,6 +115,17 @@ def validate(root: Path) -> list[str]:
         if ".git" not in path.parts:
             check_links(path, errors)
 
+    require_text(
+        skills / "security-audit" / "SKILL.md",
+        [
+            "what would you like to audit?",
+            "repository or local directory",
+            "computer and your personal security setup",
+            "do not inspect either target until the user chooses",
+            "never assume this toolkit repository is the audit target",
+        ],
+        errors,
+    )
     require_text(
         skills / "audit-repo-security" / "SKILL.md",
         [

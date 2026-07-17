@@ -7,7 +7,28 @@ A portable, agent-driven security toolkit for two targets:
 
 Both audits are read-only. They produce a plain-English assessment, explicit coverage and unknowns, technical evidence, and a list of confirmed corrections that agents can safely pick up later.
 
-## Choose a path
+## Start here
+
+Open this repository in a fresh Claude Code or Codex session and ask it to start the security audit. The repository instructions make the agent ask:
+
+```text
+What would you like to audit?
+
+1. A repository or local directory — I’ll ask for its path or Git URL and run a read-only code security audit.
+2. This computer and your personal security setup — I’ll check the machine plus password-manager, MFA, backup, recovery, and related habits without opening private content.
+
+Reply 1 or 2.
+```
+
+The `security-audit` router then loads the correct audit workflow. It does not assume this toolkit repository is the target, and it does not make corrections during the audit.
+
+You can also invoke it directly:
+
+```text
+Use $security-audit to start a security audit.
+```
+
+## The two audit paths
 
 ### Audit a repository
 
@@ -58,7 +79,7 @@ No audit can guarantee that a repository or computer has no vulnerabilities. Thi
 
 ## Install
 
-Install all three skills into the skill location used by your agent runtime. The installer validates the source, detects legacy `harden-diffs` / `auto-harden` installations, and fails closed instead of leaving conflicting authority models active:
+Install all four skills into the skill location used by your agent runtime. The installer validates the source, detects legacy `harden-diffs` / `auto-harden` installations, and fails closed instead of leaving conflicting authority models active:
 
 ```bash
 scripts/install.sh

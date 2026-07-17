@@ -15,7 +15,7 @@ fi
 python3 "$root/scripts/validate.py"
 mkdir -p "$destination"
 
-skills=(audit-repo-security audit-computer-security remediate-security-findings)
+skills=(security-audit audit-repo-security audit-computer-security remediate-security-findings)
 legacy=(harden-diffs auto-harden)
 existing=()
 

@@ -2,8 +2,12 @@
 
 This repository contains reusable security-audit and remediation skills for technical and non-technical users.
 
+## Fresh-session entrypoint
+
+When a fresh session starts in this repository and the user asks to start or use the toolkit without already choosing a target, read `skills/security-audit/SKILL.md` and ask its two-option question before inspecting anything. If the user already chose a repository/directory or their computer/personal security, route directly to that path without asking again.
+
 - Keep every artifact portable and safe to share. Do not add client names, private URLs, internal ticket prefixes, credentials, private architecture, or absolute user paths.
-- Preserve the two read-only entry points: repository audit and computer audit.
+- Preserve the shared router and its two read-only audit paths: repository audit and computer/personal-security audit.
 - Keep remediation separate and limited to selected, confirmed finding IDs.
 - Never treat a diff review as whole-repository coverage.
 - Never treat installed software as proof of password-manager use, MFA, backups, or other human behavior.

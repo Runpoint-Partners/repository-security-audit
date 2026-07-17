@@ -1,0 +1,4 @@
+interface:
+  display_name: "Start a Security Audit"
+  short_description: "Choose a repository or personal computer security audit"
+  default_prompt: "Use $security-audit to ask which kind of security audit I want, then run the selected read-only workflow."
