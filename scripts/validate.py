@@ -123,6 +123,7 @@ def validate(root: Path) -> list[str]:
             "computer and your personal security setup",
             "do not inspect either target until the user chooses",
             "never assume this toolkit repository is the audit target",
+            "will not request screen or audio access",
         ],
         errors,
     )
@@ -152,6 +153,9 @@ def validate(root: Path) -> list[str]:
             "do not follow symlinks",
             "audit id",
             "manifest digest",
+            "terminal-only",
+            "do not invoke computer use",
+            "never fall back to visual access",
         ],
         errors,
     )
@@ -215,6 +219,21 @@ def validate(root: Path) -> list[str]:
     for platform in ("macos", "windows", "linux"):
         guide = skills / "audit-computer-security" / "references" / f"{platform}.md"
         text = guide.read_text(encoding="utf-8")
+        require_text(
+            guide,
+            ["do not use computer use", "never view the setting yourself"],
+            errors,
+        )
+        lowered_guide = text.lower()
+        for forbidden in (
+            "open each browser's extension-management ui",
+            "baseline ui",
+            "inspect system settings",
+            "inspect windows update effective settings",
+            "visible ui",
+        ):
+            if forbidden in lowered_guide:
+                errors.append(f"{guide}: visual-access procedure is forbidden: {forbidden!r}")
         rows: dict[str, list[str]] = {}
         for line in text.splitlines():
             if not line.startswith("|"):
@@ -239,6 +258,8 @@ def validate(root: Path) -> list[str]:
                 "extension-management ui",
                 "approved local redacting scanner",
                 "reuse device-",
+                "ask whether",
+                "user-provided",
             )
             if (
                 len(procedure) < 8
@@ -262,6 +283,22 @@ def validate(root: Path) -> list[str]:
                 )
             ):
                 errors.append(f"{guide}: invalid procedure semantics for {control_id}")
+
+    require_text(
+        skills / "audit-computer-security" / "references" / "controls.md",
+        ["do not open or navigate account settings", "no browser automation"],
+        errors,
+    )
+    require_text(
+        skills / "audit-computer-security" / "references" / "reporting.md",
+        ["must not navigate account settings", "view the user's screen"],
+        errors,
+    )
+    require_text(
+        skills / "remediate-security-findings" / "references" / "computer-remediation.md",
+        ["do not invoke computer use", "must navigate settings and account pages themselves"],
+        errors,
+    )
 
     contract = (skills / "remediate-security-findings" / "references" / "remediation-contract.md").read_text(encoding="utf-8")
     for command_class in COMMAND_CLASSES:

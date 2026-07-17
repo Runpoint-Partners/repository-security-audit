@@ -24,7 +24,7 @@ Use this matrix for macOS, Windows, and Linux. Platform guides define the safe p
 |---|---|---|
 | ACCOUNT-01 Password manager | A reputable manager is actively used for unique generated passwords | presence is automated; actual use is user-confirmed |
 | ACCOUNT-02 Manager protection | The vault has a strong unique password and MFA or passkey where supported | user-confirmed only; never inspect the vault |
-| ACCOUNT-03 Critical-account MFA | Primary email, cloud storage, finance, source control, and admin accounts use MFA, preferably phishing-resistant passkeys/security keys | user-confirmed or account UI with explicit permission |
+| ACCOUNT-03 Critical-account MFA | Primary email, cloud storage, finance, source control, and admin accounts use MFA, preferably phishing-resistant passkeys/security keys | user-confirmed only; do not open or navigate account settings |
 | ACCOUNT-04 Recovery | Recovery contacts and codes are current and stored outside the device and primary vault failure domain | user-confirmed only; never read codes |
 | ACCOUNT-05 Least privilege | Daily work does not unnecessarily run as administrator/root | automated account-role context plus user confirmation |
 | ACCOUNT-06 Phishing resilience | The user can identify, avoid, and report common phishing paths | user-confirmed guidance, not a technical pass/fail test |
@@ -35,7 +35,7 @@ Use this matrix for macOS, Windows, and Linux. Platform guides define the safe p
 |---|---|---|
 | APP-01 Supported software | Installed browsers, communication tools, password managers, runtimes, and remote-access tools are supported and current | local version inventory; current lookup requires approval |
 | APP-02 Trusted sources | Applications come from trusted stores or verified publishers; unknown installers are investigated | local metadata and user confirmation |
-| APP-03 Browser extensions | Extensions are few, intentional, supported, and minimally privileged | local inventory with privacy-preserving summary |
+| APP-03 Browser extensions | Extensions are few, intentional, supported, and minimally privileged | user-provided list or consented local metadata with a privacy-preserving summary; no browser automation |
 | APP-04 Login persistence | Login items, scheduled tasks, launch agents, and startup services are expected | optional deep local check; unknown items need verification, not automatic removal |
 
 ## Developer and sensitive-data surface

@@ -4,11 +4,13 @@
 
 Personal-computer changes are serialized and user-visible. Explain the impact in plain language before each batch. Do not turn a read-only audit into blanket “fix everything” automation.
 
+Do not invoke Computer Use, screen or audio capture, Accessibility or native-app automation, screenshots, or browser automation. The agent may explain where to make a change, but users must navigate settings and account pages themselves. Approved terminal-based remediation may proceed only within the command class, rollback, and verification boundaries below.
+
 ## Safe grouping
 
 ### User-guided account actions
 
-Password-manager setup, password changes, MFA/passkey enrollment, recovery-code storage, account recovery, and breach response remain user actions. The agent may explain or navigate only with explicit permission and must never see secret values.
+Password-manager setup, password changes, MFA/passkey enrollment, recovery-code storage, account recovery, and breach response remain user actions. The agent may explain the steps but must not navigate the account or see secret values.
 
 ### Potentially reversible user-level changes
 

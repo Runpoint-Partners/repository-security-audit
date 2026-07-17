@@ -1,6 +1,6 @@
 ---
 name: audit-computer-security
-description: Run a privacy-preserving, read-only security audit of a person's macOS, Windows, or Linux computer and core account habits. Use when technical or non-technical users want plain-English checks for updates, encryption, backups, firewall, platform protections, remote access, password-manager use, MFA or passkeys, browsers, software, developer credentials, and an agent-ready correction queue.
+description: Run a privacy-preserving, terminal-only, read-only security audit of a person's macOS, Windows, or Linux computer and core account habits without requesting screen or audio access. Use when technical or non-technical users want plain-English checks for updates, encryption, backups, firewall, platform protections, remote access, password-manager use, MFA or passkeys, browsers, software, developer credentials, and an agent-ready correction queue.
 ---
 
 # Audit Computer Security
@@ -17,6 +17,10 @@ Read:
 ## Privacy and safety contract
 
 - Do not modify settings, install software, request administrator elevation, reboot, remove applications, or change accounts.
+- Use standard-user shell or terminal commands only for automated local evidence.
+- Do not invoke Computer Use, screen recording, screen capture, audio capture, Accessibility automation, native-app automation, screenshots, or browser automation.
+- If a control is available only through a settings screen or account page, ask one concise yes/no/unsure question. You may tell the user where to look, but do not open the screen, navigate it, or watch them.
+- If shell access is unavailable, mark automated controls `unknown`; never fall back to visual access.
 - Never read or expose password-manager vault contents, passwords, passkeys, recovery codes, private keys, authentication tokens, personal documents, messages, or browser history.
 - Never upload inventories, identifiers, manifests, or scan results to a third party without explicit approval.
 - Redact usernames, device names, serial numbers, IP addresses, paths, email addresses, account names, recovery destinations, and secret-like values from the report.
@@ -25,7 +29,7 @@ Read:
 - The baseline audit may read only the operating-system and protection status named in the platform guide. Application inventories, browser profiles or extensions, login or startup items, listeners, developer-key metadata, and local secret scans are a separate deep inventory requiring informed opt-in.
 - Before a deep inventory, name the data categories and approved roots. Do not follow symlinks, leave those roots, retain raw output, or inspect personal-content directories.
 
-Before collecting evidence, tell the user: “This audit is read-only. I will not look inside your passwords or personal files. The baseline checks only system security status; I will ask before any network lookup or deeper local inventory.”
+Before collecting evidence, tell the user: “This audit is read-only and terminal-only. I will not request screen or audio access or look inside your passwords or personal files. The baseline checks only system security status; I will ask simple questions when a setting cannot be checked safely, and I will ask before any network lookup or deeper local inventory.”
 
 ## 1. Establish context
 

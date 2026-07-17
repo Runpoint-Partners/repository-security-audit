@@ -12,6 +12,7 @@ When a fresh session starts in this repository and the user asks to start or use
 - Never treat a diff review as whole-repository coverage.
 - Never treat installed software as proof of password-manager use, MFA, backups, or other human behavior.
 - Never read or expose passwords, vault contents, recovery material, private keys, tokens, personal files, messages, or browser history.
+- For computer audits, use standard-user terminal commands only. Never invoke Computer Use, screen or audio capture, Accessibility or native-app automation, screenshots, or browser automation. Ask the user yes/no/unsure when a setting is not safely available from the terminal.
 - Require explicit coverage, unknowns, redacted evidence, approval, rollback, and verification.
 - Never infer push, deployment, account, purchase, admin, destructive, or external-write authority from invoking a skill.
 - Use current authoritative platform guidance and record when live verification was unavailable.

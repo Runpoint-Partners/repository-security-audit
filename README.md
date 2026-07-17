@@ -15,7 +15,7 @@ Open this repository in a fresh Claude Code or Codex session and ask it to start
 What would you like to audit?
 
 1. A repository or local directory — I’ll ask for its path or Git URL and run a read-only code security audit.
-2. This computer and your personal security setup — I’ll check the machine plus password-manager, MFA, backup, recovery, and related habits without opening private content.
+2. This computer and your personal security setup — I’ll use terminal-only, read-only checks plus simple questions. I will not request screen or audio access or open private content.
 
 Reply 1 or 2.
 ```
@@ -42,7 +42,9 @@ Use $audit-repo-security to audit this entire repository. Do not change anything
 
 ### Audit a computer
 
-`audit-computer-security` checks macOS, Windows, or Linux without changing settings or reading private content. It covers updates, disk encryption, backups, screen lock, firewall, built-in protections, remote access, browsers, software, developer credentials, password-manager use, MFA/passkeys, and recovery readiness.
+`audit-computer-security` checks macOS, Windows, or Linux without changing settings or reading private content. Automated checks use the terminal only. The workflow never needs Screen Recording, audio capture, Accessibility control, browser control, or Computer Use permission. If an agent requests one of those permissions, deny it and stop: that request is outside this workflow.
+
+It covers updates, disk encryption, backups, screen lock, firewall, built-in protections, remote access, browsers, software, developer credentials, password-manager use, MFA/passkeys, and recovery readiness. When a setting cannot be checked safely from the terminal, the agent asks a concise yes/no/unsure question and can tell you where to look yourself.
 
 Some controls cannot be proven safely from the machine. The skill marks those as user-confirmed or unknown instead of pretending an installed app proves the user is protected.
 
