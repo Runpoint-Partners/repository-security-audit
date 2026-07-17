@@ -1,0 +1,4 @@
+interface:
+  display_name: "Audit Repository Security"
+  short_description: "Run an evidence-backed whole-repository security audit"
+  default_prompt: "Use $audit-repo-security to audit this entire repository and produce a prioritized correction queue."

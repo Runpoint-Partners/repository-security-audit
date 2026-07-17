@@ -1,71 +1,77 @@
-# Auto Harden
+# Security Audit
 
-Portable agent skills for skeptical code hardening after implementation.
+A portable, agent-driven security toolkit for two targets:
 
-The repository contains two complementary workflows:
+1. a source-code repository;
+2. a person's computer and core account-security habits.
 
-- `harden-diffs` performs a read-only, three-lens review and returns a source-verified remediation plan.
-- `auto-harden` applies the verified findings, runs repository-native validation, and repeats with bounded stopping conditions.
+Both audits are read-only. They produce a plain-English assessment, explicit coverage and unknowns, technical evidence, and a list of confirmed corrections that agents can safely pick up later.
 
-The review lenses are intentionally independent:
+## Choose a path
 
-1. correctness and security;
-2. architecture and project policy;
-3. coverage, documentation, and operations.
+### Audit a repository
 
-Each finding must cite an exact source location, survive a verification pass, and include proof of remediation. The workflows preserve local changes, honor repository-specific instructions, avoid speculative scope expansion, and never push or deploy without separate authorization.
+`audit-repo-security` inventories the whole repository, builds a threat model, runs applicable security domains, verifies candidates against source, and produces an agent-ready correction queue.
 
-## Bundle map
+Whole-repository coverage is the default. A branch-diff audit is available as a faster, narrower option, but it is never presented as proof that the full repository is secure.
 
-The bundle is self-contained:
+```text
+Use $audit-repo-security to audit this entire repository. Do not change anything. Explain the important risks in plain English and include the technical evidence.
+```
 
-- `skills/auto-harden/SKILL.md` is the autonomous orchestrator.
-- `skills/harden-diffs/SKILL.md` is the human-supervised, read-only counterpart.
-- `skills/harden-diffs/references/review-lenses.md` contains the correctness/security, architecture/policy, and coverage/operations reviewer roles.
-- `skills/harden-diffs/references/review-rubric.md` defines evidence, taxonomy, severity, and scope discipline.
-- `skills/auto-harden/references/implementation-brief.md` defines the single-writer remediation role.
+### Audit a computer
 
-The reviewer and implementer roles are references rather than runtime-specific agent configuration, so the workflow can use native subagents when available and still operate sequentially when they are not.
+`audit-computer-security` checks macOS, Windows, or Linux without changing settings or reading private content. It covers updates, disk encryption, backups, screen lock, firewall, built-in protections, remote access, browsers, software, developer credentials, password-manager use, MFA/passkeys, and recovery readiness.
+
+Some controls cannot be proven safely from the machine. The skill marks those as user-confirmed or unknown instead of pretending an installed app proves the user is protected.
+
+```text
+Use $audit-computer-security to audit this computer. Keep it read-only, protect my privacy, and explain each correction in plain English.
+```
+
+## Correct confirmed findings
+
+`remediate-security-findings` consumes selected IDs from either audit. It gives repository-writing agents narrow file ownership and gives computer changes stricter approval, recovery, and rollback boundaries.
+
+```text
+Use $remediate-security-findings to correct REPO-001 and REPO-004. Do not push or deploy.
+```
+
+```text
+Use $remediate-security-findings to help me correct MACHINE-002. Explain the impact and ask before changing system settings.
+```
+
+Unknown or unverified items are not silently turned into fixes.
+
+## What makes the audits trustworthy
+
+- The target version or machine state receives a durable audit ID and redacted manifest digest.
+- Coverage is explicit: reviewed, not applicable, excluded, or unknown.
+- Tool alerts remain candidates until verified.
+- Findings include impact, attack or failure path, redacted evidence, counterevidence, correction, approval, rollback, and proof.
+- Confirmed findings are never capped to make the report look shorter.
+- Reports have a one-page decision brief and a technical appendix.
+- Passwords, vault contents, private keys, tokens, recovery codes, and personal files stay private.
+- No skill grants itself permission to push, deploy, alter accounts, or make destructive system changes.
+
+No audit can guarantee that a repository or computer has no vulnerabilities. This toolkit establishes coverage against a recorded manifest and available evidence, then makes the remaining uncertainty visible.
 
 ## Install
 
-Install both skill directories into the skill location used by your agent runtime. For Codex:
+Install all three skills into the skill location used by your agent runtime. The installer validates the source, detects legacy `harden-diffs` / `auto-harden` installations, and fails closed instead of leaving conflicting authority models active:
 
 ```bash
-cp -R skills/harden-diffs "${CODEX_HOME:-$HOME/.codex}/skills/"
-cp -R skills/auto-harden "${CODEX_HOME:-$HOME/.codex}/skills/"
+scripts/install.sh
 ```
 
-For a project-local installation, copy the same directories into the runtime's repository-local skills directory. Keep the two skills together because `auto-harden` uses the review workflow and rubric from `harden-diffs`.
+If legacy or previous copies exist, review the paths printed by the check and rerun `scripts/install.sh --archive-existing`. Existing directories are moved into a timestamped archive under the destination; they are never deleted. Set `CODEX_HOME` to install into a non-default Codex home.
 
-## Use
-
-Read-only review:
-
-```text
-Use $harden-diffs to review the current feature branch against the remote default branch.
-```
-
-Autonomous remediation without pushing:
-
-```text
-Use $auto-harden to review, fix, validate, and repeat on the current feature branch. Do not push.
-```
-
-An explicit base branch or work-item identifier can be included in either request.
-
-## Design goals
-
-- Exhaustive enough to catch edge cases that normal implementation review misses.
-- Concrete enough that every finding is independently verifiable.
-- Portable across languages, frameworks, CI providers, and deployment targets.
-- Particularly attentive to mobile release configuration, authorization boundaries, supply-chain changes, and secrets.
-- Safe for unattended execution because external side effects are excluded and loops are bounded.
-
-## Validate
+## Validate this bundle
 
 ```bash
 python3 scripts/validate.py
+python3 -m unittest tests/test_validate.py
+for skill in skills/*; do uv run --with pyyaml python "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" "$skill"; done
 ```
 
 No license has been selected while the repository remains private.
