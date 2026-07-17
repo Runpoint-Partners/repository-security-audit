@@ -1,4 +1,4 @@
 interface:
   display_name: "Remediate Security Findings"
-  short_description: "Safely correct selected repository or computer findings"
+  short_description: "Safely correct selected repository security findings"
   default_prompt: "Use $remediate-security-findings with the supplied audit report to correct only the selected finding IDs."

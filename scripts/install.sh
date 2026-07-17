@@ -15,8 +15,8 @@ fi
 python3 "$root/scripts/validate.py"
 mkdir -p "$destination"
 
-skills=(security-audit audit-repo-security audit-computer-security remediate-security-findings)
-legacy=(harden-diffs auto-harden)
+skills=(audit-repo-security remediate-security-findings)
+legacy=(harden-diffs auto-harden security-audit audit-computer-security)
 existing=()
 
 for name in "${legacy[@]}" "${skills[@]}"; do
@@ -45,4 +45,4 @@ for name in "${skills[@]}"; do
   cp -R "$root/skills/$name" "$destination/$name"
 done
 
-echo "Installed security-audit skills in $destination"
+echo "Installed repository-security skills in $destination"
